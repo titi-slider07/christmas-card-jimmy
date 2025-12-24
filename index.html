@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Carte Cadeau de Noël</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Ciel animé (flocons dessin SVG injectés par JS) -->
+  <div id="sky" aria-hidden="true"></div>
+
+  <!-- Application -->
+  <main id="app">
+
+    <!-- Carte -->
+    <div class="card" id="card">
+
+      <!-- FACE AVANT -->
+      <section class="card-face card-front" aria-label="Carte fermée">
+        <h1>
+          Jimmy,<br>
+          un cadeau t’attend
+        </h1>
+
+        <p class="hint">
+          Ouverture possible à partir de <strong>21h</strong>
+        </p>
+
+        <button id="openBtn" type="button">
+          Ouvrir le cadeau
+        </button>
+
+        <p class="error" id="errorMsg" role="alert"></p>
+      </section>
+
+      <!-- FACE ARRIÈRE -->
+      <section class="card-face card-back" aria-label="Carte ouverte">
+        <h2>Bon cadeau e-cigarette</h2>
+
+        <p class="subtitle">Joyeux Noël</p>
+
+        <p class="value">
+          Valeur&nbsp;: <strong>50&nbsp;€</strong>
+        </p>
+
+        <p class="info">
+          Profite-en, fais-toi plaisir et choisis ce qui te fait vraiment envie.
+        </p>
+
+        <p class="link">
+          <a
+            href="https://www.lepetitvapoteur.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Aller sur le site
+          </a>
+        </p>
+
+        <p class="signature">
+          De la part de Terry &amp; Adi
+        </p>
+      </section>
+
+    </div>
+    <!-- /carte -->
+
+  </main>
+
+  <!-- Son -->
+  <audio id="sound" src="assets/reveal.mp3" preload="auto"></audio>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+
+</body>
+</html>

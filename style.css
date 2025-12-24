@@ -1,0 +1,233 @@
+﻿/* =========================
+   RESET & BASE
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #1f6f5c 0%,
+    #0f3d30 40%,
+    #061f18 100%
+  );
+  color: #0c3e30;
+  overflow: hidden;
+}
+
+/* =========================
+   SKY (FLOCONS)
+========================= */
+
+#sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+#app {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   CARD (3D)
+========================= */
+
+.card {
+  width: min(90vw, 380px);
+  height: 520px;
+  perspective: 1200px;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  padding: 48px 32px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  backface-visibility: hidden;
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Face avant */
+.card-front {
+  transform: rotateY(0deg);
+}
+
+/* Face arrière */
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Carte ouverte */
+.card.open .card-front {
+  transform: rotateY(-180deg);
+}
+
+.card.open .card-back {
+  transform: rotateY(0deg);
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.value {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+.info {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  color: #124d3d;
+}
+
+.signature {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1f6f5c, #7fdcc1);
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   TEXT HELPERS
+========================= */
+
+.hint {
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+  opacity: 0.85;
+}
+
+.error {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #a83232;
+}
+
+/* =========================
+   LINK
+========================= */
+
+.link a {
+  color: #1f6f5c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   FLOCONS DESSIN
+========================= */
+
+.floating.snowflake {
+  position: absolute;
+  top: -12vh;
+  color: rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.floating.snowflake svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* profondeur */
+.depth-1 { opacity: 0.15; }
+.depth-2 { opacity: 0.3; }
+.depth-3 { opacity: 0.5; }
+
+/* chute */
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(180deg);
+  }
+}
+
+.floating {
+  animation-name: fall;
+  animation-timing-function: linear;
+}
